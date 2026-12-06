@@ -1,0 +1,9 @@
+target/
+.git/
+.github/
+Dockerfile
+compose.yaml
+*.md
+.env
+*.log
+.DS_Store

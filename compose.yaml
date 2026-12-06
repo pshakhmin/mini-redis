@@ -1,0 +1,19 @@
+name: mini-redis
+
+services:
+  app:
+    build: .
+    image: mini-redis:local
+    ports:
+      - "6379:6379"
+      - "8080:8080"
+    environment:
+      REDIS_ADDR: 0.0.0.0:6379
+      HTTP_ADDR: 0.0.0.0:8080
+    healthcheck:
+      test: ["CMD", "mini-redis", "--health"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+      start_period: 2s
+    restart: unless-stopped
